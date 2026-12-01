@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: feathers-reminder-service
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: reminder-state
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: REMINDER_STATE_FILE
+        value: /var/data/reminders.json
+      - key: REMINDER_TIME_ZONE
+        value: Asia/Kolkata
+      - key: REMINDER_SEND_HOUR
+        value: 9
+      - key: SYNC_TOKEN
+        generateValue: true
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_TEMPLATE_NAME
+        sync: false
+      - key: WHATSAPP_TEMPLATE_LANGUAGE
+        value: en
+      - key: WHATSAPP_GRAPH_VERSION
+        sync: false
