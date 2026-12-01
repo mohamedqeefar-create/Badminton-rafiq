@@ -1,4 +1,4 @@
-https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>
+https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>https://mohamedqeefar-create.github.io/Badminton-rafiq/
 <html lang="en">
 
 <head>
@@ -1708,7 +1708,7 @@ https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>
                 if (a === "remove") {
                     const id = sheetId, name = mem(id).name;
                     if (!confirm(`Remove ${name} from the team?\n(Money already paid stays in the month totals.)`)) return;
-                    $("#sheetBg").classList.add("hidden"); sheetId = null;
+                    $("#sheet
                     act(`${name} removed`, () => { db.members = db.members.filter(x => x.id !== id) }); return;
                 }
                 if (b.dataset.present !== undefined) {
@@ -1854,8 +1854,6 @@ https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>
             if (t.dataset.gpaid) { const g = m.guests.find(x => x.id === t.dataset.gpaid); act(g.paid ? `${g.name}: not paid` : `${g.name}: paid ✓`, () => { g.paid = !g.paid }) }
             if (t.dataset.gdel) { const g = m.guests.find(x => x.id === t.dataset.gdel); act(`Guest ${g.name} deleted`, () => { m.guests = m.guests.filter(x => x !== g) }) }
         });
-
-        // Expenses
         $("#elist").addEventListener("click", e => {
             const button = e.target.closest("[data-edel]");
             if (!button) return;
@@ -1879,8 +1877,6 @@ https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>
             const d = e.target.closest("[data-bbatch]");
             if (d) act("Box purchase removed", () => { m.boxes = m.boxes.filter(b => (b.batch || b.id) !== d.dataset.bbatch) });
         });
-
-        // Summary
         $("#mlist").addEventListener("click", e => { const b = e.target.closest("[data-month]"); if (b) { cur = b.dataset.month; render(); showTab("players") } });
 
         // Settings (auto-save on every change)
@@ -1944,7 +1940,6 @@ https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>
                 const pt = $('#sheet [data-plan="planTotal"]'); if (pt) pt.value = M().planTotal == null ? "" : M().planTotal;
                 save(); render(); toast("Updated for " + label(cur))
             }
-            else if (t.dataset.s) { const k = t.dataset.s; db.settings[k] = ["boxCount", "boxPrice"].includes(k) ? Math.max(0, +t.value || 0) : (t.value.trim() || DEFAULT_SETTINGS[k]); save(); render() }
             else if (t.id === "oOpen" || t.dataset.open !== undefined) {
                 M().opening = t.value === "" ? null : +t.value; save(); render();
                 const n = $("#openNote"); if (n) n.innerHTML = openNote(M(), stats(cur));
