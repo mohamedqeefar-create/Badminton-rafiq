@@ -2506,7 +2506,7 @@ https://mohamedqeefar-create.github.io/Badminton-rafiq/<!DOCTYPE html>https://mo
             const boxTotal = boxCount * roundedUnitBoxCost;
             const lastMonthBalance = st.shutOpening || 0;
             const remainingAfterBalance = boxTotal - lastMonthBalance;
-            const roundedShare = playingMembers ? Math.round(remainingAfterBalance / playingMembers) : null;
+            const roundedShare = playingMembers ? Math.round(remainingAfterBalance / playingMembers) : 0;
             const enteredShuttleFee = m.shutFee == null ? (roundedShare || 0) : Math.round(+m.shutFee || 0);
             ctx.fillStyle = "#fff";
             ctx.font = "700 20px system-ui, sans-serif";
