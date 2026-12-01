@@ -50,4 +50,6 @@ GitHub Pages updates the link. It may take a minute and a browser refresh or pri
 
 ## Important data behavior
 
-GitHub Pages hosts only the app code. Browser data is not shared between devices or accounts. The URL can be used as a read-only/static copy if no edits are performed elsewhere. For live editing visible on every device, connect the app to the Render API and a database; static Pages hosting alone cannot synchronize member payments or localStorage data.
+`docs/index.html` is published as a read-only public copy. It hides editing controls, blocks save/reset/payment mutations, and shows a Read-only public view banner. Data currently shown must be embedded in `docs/index.html`'s seed or data; GitHub Pages does not synchronize browser-local edits between devices.
+
+For live editing visible on every device, keep the editable source in `new theme rafiq.html` and connect the app to the Render API and a database. Static Pages hosting alone cannot synchronize member payments or localStorage data.

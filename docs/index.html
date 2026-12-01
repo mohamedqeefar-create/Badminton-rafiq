@@ -1260,6 +1260,61 @@
             font-size: 14px
         }
 
+        .read-only-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 8px 12px;
+            background: #e8efe9;
+            color: #526159;
+            border-bottom: 1px solid #d8e2da;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .read-only-page [data-r],
+        .read-only-page [data-sb],
+        .read-only-page [data-m],
+        .read-only-page [data-plan],
+        .read-only-page [data-f],
+        .read-only-page [data-present],
+        .read-only-page [data-full],
+        .read-only-page [data-zero],
+        .read-only-page [data-gadd],
+        .read-only-page [data-gpaid],
+        .read-only-page [data-gdel],
+        .read-only-page [data-edel],
+        .read-only-page [data-bbatch],
+        .read-only-page [data-bulk],
+        .read-only-page [data-guest-day-add],
+        .read-only-page [data-guest-day-toggle],
+        .read-only-page [data-guest-day-remove],
+        .read-only-page [data-act="remove"],
+        .read-only-page [data-act="photo"],
+        .read-only-page [data-reminder-consent],
+        .read-only-page #addMember,
+        .read-only-page #connectReminders,
+        .read-only-page #resetTop,
+        .read-only-page #resetAll,
+        .read-only-page #delMonth,
+        .read-only-page #saveTop,
+        .read-only-page #saveHtml,
+        .read-only-page #shareHtml,
+        .read-only-page #importJson,
+        .read-only-page #importFile,
+        .read-only-page #shareRem,
+        .read-only-page #shareRem2,
+        .read-only-page #sendPlayerReminder {
+            display: none !important;
+        }
+
+        .read-only-page input,
+        .read-only-page select {
+            pointer-events: none;
+        }
+
         .toast {
             position: fixed;
             left: 50%;
@@ -1462,6 +1517,21 @@
 
     <script id="seed" type="application/json">null</script>
     <script>
+        const READ_ONLY = true;
+        document.body.classList.add("read-only-page");
+        const readOnlyBanner = document.createElement("div");
+        readOnlyBanner.className = "read-only-banner";
+        readOnlyBanner.textContent = "Read-only public view · Changes are not accepted";
+        document.body.prepend(readOnlyBanner);
+
+        document.addEventListener("submit", event => event.preventDefault(), true);
+        document.addEventListener("click", event => {
+            if (!event.target.closest("#exportMonthImage, #exportJson, #filters, #q, #mpick, #prevM, #nextM, [data-tab], [data-month], [data-home-players], #sheetBg, #sheet [data-act=\"close\"]")) {
+                const mutating = event.target.closest("button, input, select, [data-r], [data-sb], [data-m], [data-plan], [data-f], [data-tog], [data-gadd], [data-bulk], [data-guest-day-add]");
+                if (mutating) event.preventDefault();
+            }
+        }, true);
+
         const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
         const KEY = "feathersClubV3", OLDKEY = "feathersClubLocalV2";
         const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -1597,6 +1667,7 @@
         let flt = "all", sheetId = null, avatarFor = null, toastTimer = null;
 
         function save() {
+            if (READ_ONLY) return;
             db.updatedAt = Date.now();
             let savedLocally = false;
             try { localStorage.setItem(KEY, JSON.stringify(db)); savedLocally = true; $("#saved").textContent = "✓ Saved" }
